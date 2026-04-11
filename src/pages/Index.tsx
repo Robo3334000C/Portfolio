@@ -1,6 +1,7 @@
 import { useState, lazy, Suspense } from "react";
 import Hero from "@/components/Hero";
 import WelcomeScreen from "@/components/WelcomeScreen";
+import ScrollSequence from "@/components/ScrollSequence";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 
 const AvatarSection = lazy(() => import("@/components/AvatarSection"));
@@ -14,7 +15,7 @@ const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
   const { scrollYProgress } = useScroll();
 
-  // Aggressive atmospheric shift: Deep Space Black -> Stratosphere Dark Blue -> Troposphere Blue
+  // Atmospheric background: fades in once scroll animation takes over
   const backgroundColor = useTransform(
     scrollYProgress,
     [0, 0.3, 0.6, 1],
@@ -26,19 +27,22 @@ const Index = () => {
       style={{ backgroundColor }}
       className="min-h-screen text-foreground"
     >
+      {/* ── LAYER 0: Fixed WebP scroll-driven canvas background ── */}
+      <ScrollSequence />
+
       <AnimatePresence mode="wait">
         {isLoading && (
           <WelcomeScreen onLoadingComplete={() => setIsLoading(false)} />
         )}
       </AnimatePresence>
 
-      <div className={`transition-opacity duration-1000 ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
+      <div className={`relative z-20 transition-opacity duration-1000 ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
         <Suspense fallback={null}>
           <FloatingDock />
         </Suspense>
         <Hero />
-        <Suspense fallback={<div className="h-screen w-full flex items-center justify-center">Loading...</div>}>
-          <AvatarSection />
+        <Suspense fallback={<div className="h-screen w-full flex items-center justify-center">Loading Content...</div>}>
+          {/* <AvatarSection /> */}
           <Projects />
           <Resume />
           <Contact />

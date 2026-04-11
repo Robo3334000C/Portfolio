@@ -1,7 +1,6 @@
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { useEffect, useState, useCallback, useRef } from "react";
-import { RotateCcw, Play } from "lucide-react";
-import CloudFog from "./CloudFog";
+import { useEffect, useState, useRef } from "react";
+
 
 const skills = [
     {
@@ -15,6 +14,18 @@ const skills = [
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
         level: 85,
         color: "#3776ab",
+    },
+    {
+        name: "React",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+        level: 85,
+        color: "#61dafb",
+    },
+    {
+        name: "Node.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+        level: 80,
+        color: "#339933",
     },
     {
         name: "SQL",
@@ -35,10 +46,9 @@ type Phase = "idle" | "slideshow" | "cards";
 export default function SkillsCarousel() {
     const [phase, setPhase] = useState<Phase>("idle");
     const [currentSlide, setCurrentSlide] = useState(0);
-    const containerRef = useRef(null);
-    const isInView = useInView(containerRef, { amount: 0.3, once: false });
+    const containerRef = useRef<HTMLDivElement>(null);
+    const isInView = useInView(containerRef, { amount: 0.2, once: false });
 
-    // Auto-start slideshow when in view
     useEffect(() => {
         if (isInView) {
             setCurrentSlide(0);
@@ -48,26 +58,32 @@ export default function SkillsCarousel() {
         }
     }, [isInView]);
 
-    // Auto-advance slides
     useEffect(() => {
         if (phase !== "slideshow") return;
-
         if (currentSlide >= skills.length) {
-            // All slides shown, transition to cards
             const timer = setTimeout(() => setPhase("cards"), 600);
             return () => clearTimeout(timer);
         }
-
-        const timer = setTimeout(() => {
-            setCurrentSlide((prev) => prev + 1);
-        }, 1200);
-
+        const timer = setTimeout(() => setCurrentSlide((prev) => prev + 1), 1200);
         return () => clearTimeout(timer);
     }, [phase, currentSlide]);
 
     return (
-        <div ref={containerRef} className="w-full py-12">
-            <div className="text-center mb-8">
+        /* Outer wrapper — position: relative is required so CloudLayer's absolute inset-0 works */
+        <div
+            ref={containerRef}
+            className="relative w-full py-16 overflow-hidden"
+            style={{ minHeight: "700px" }}
+        >
+            {/* ── CLOUD ANIMATION ─────────────────────────────────────────
+                CloudLayer renders cloud.jpg images drifting left & right.
+                mix-blend-screen makes the dark JPG background invisible.
+                isInView drives a smooth 2.5 s fade-in on scroll.
+            ────────────────────────────────────────────────────────────── */}
+
+
+            {/* ── CONTENT ─────────────────────────────────────────────── */}
+            <div className="relative z-10 text-center mb-8">
                 <p className="text-primary font-display italic text-2xl md:text-3xl font-semibold">
                     My Skills
                 </p>
@@ -76,13 +92,9 @@ export default function SkillsCarousel() {
                 </p>
             </div>
 
-            {/* Background Fog */}
-            <CloudFog />
+            <div className="relative z-10 mx-auto max-w-3xl" style={{ minHeight: "220px" }}>
 
-            {/* Slideshow / Cards container */}
-            <div className="relative mx-auto max-w-3xl z-10" style={{ minHeight: "220px" }}>
-
-                {/* PHASE: Slideshow - show skills one by one */}
+                {/* PHASE: Slideshow */}
                 {phase === "slideshow" && currentSlide < skills.length && (
                     <div className="flex items-center justify-center" style={{ minHeight: "220px" }}>
                         <AnimatePresence mode="wait">
@@ -151,8 +163,8 @@ export default function SkillsCarousel() {
                     </div>
                 )}
 
-                {/* PHASE: Cards - all skills in a grid */}
-                {(phase === "cards") && (
+                {/* PHASE: Cards */}
+                {phase === "cards" && (
                     <motion.div
                         className="relative h-[400px] w-full flex items-center justify-center mt-10 perspective-[1000px]"
                         initial={{ opacity: 0 }}
@@ -160,51 +172,23 @@ export default function SkillsCarousel() {
                         transition={{ duration: 0.5 }}
                     >
                         {skills.map((skill, i) => {
-                            const rotation = (i - (skills.length - 1) / 2) * 10; // Fan out by 10 degrees
-                            const xOffset = (i - (skills.length - 1) / 2) * 40; // Spread horizontally
-
+                            const rotation = (i - (skills.length - 1) / 2) * 10;
+                            const xOffset = (i - (skills.length - 1) / 2) * 40;
                             return (
                                 <motion.div
                                     key={skill.name}
                                     className="absolute w-56 h-72 glass rounded-2xl p-6 flex flex-col items-center justify-between glow-border cursor-pointer shadow-2xl origin-bottom"
-                                    initial={{
-                                        opacity: 0,
-                                        y: 100,
-                                        rotate: rotation,
-                                        x: xOffset,
-                                        scale: 0.8
-                                    }}
-                                    animate={{
-                                        opacity: 1,
-                                        y: 0,
-                                        rotate: rotation,
-                                        x: xOffset,
-                                        scale: 1
-                                    }}
-                                    transition={{
-                                        delay: i * 0.1,
-                                        duration: 0.6,
-                                        type: "spring",
-                                        stiffness: 150,
-                                        damping: 15
-                                    }}
-                                    whileHover={{
-                                        scale: 1.1,
-                                        y: -40,
-                                        rotate: 0,
-                                        zIndex: 10,
-                                        transition: { duration: 0.3 }
-                                    }}
+                                    initial={{ opacity: 0, y: 100, rotate: rotation, x: xOffset, scale: 0.8 }}
+                                    animate={{ opacity: 1, y: 0, rotate: rotation, x: xOffset, scale: 1 }}
+                                    transition={{ delay: i * 0.1, duration: 0.6, type: "spring", stiffness: 150, damping: 15 }}
+                                    whileHover={{ scale: 1.1, y: -40, rotate: 0, zIndex: 10, transition: { duration: 0.3 } }}
                                     style={{
                                         background: `linear-gradient(135deg, ${skill.color}15, ${skill.color}05)`,
                                         border: `1px solid ${skill.color}40`,
                                         zIndex: i,
                                     }}
                                 >
-                                    <div className="absolute top-2 right-3 text-xs opacity-50 font-mono">
-                                        {i + 1}
-                                    </div>
-
+                                    <div className="absolute top-2 right-3 text-xs opacity-50 font-mono">{i + 1}</div>
                                     <div
                                         className="w-20 h-20 rounded-xl flex items-center justify-center p-3 mt-4"
                                         style={{
@@ -213,17 +197,11 @@ export default function SkillsCarousel() {
                                             boxShadow: `0 0 20px ${skill.color}10`,
                                         }}
                                     >
-                                        <img
-                                            src={skill.icon}
-                                            alt={skill.name}
-                                            className="w-12 h-12 object-contain"
-                                        />
+                                        <img src={skill.icon} alt={skill.name} className="w-12 h-12 object-contain" />
                                     </div>
-
                                     <div className="text-center w-full">
                                         <p className="text-lg font-bold text-foreground mb-1">{skill.name}</p>
                                         <p className="text-xs text-muted-foreground mb-3">{skill.level}% Mastery</p>
-
                                         <div className="w-full h-1.5 rounded-full bg-secondary overflow-hidden">
                                             <motion.div
                                                 className="h-full rounded-full"

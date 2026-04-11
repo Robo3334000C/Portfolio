@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,35 +6,35 @@
 
 @layer base {
   :root {
-    --background: 220 20% 6%;
-    --foreground: 210 20% 92%;
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
 
-    --card: 220 18% 10%;
-    --card-foreground: 210 20% 92%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 210 20% 92%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 185 72% 52%;
-    --primary-foreground: 220 20% 6%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
 
-    --secondary: 220 16% 16%;
-    --secondary-foreground: 210 20% 85%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 220 14% 14%;
-    --muted-foreground: 215 12% 55%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --accent: 185 72% 52%;
-    --accent-foreground: 220 20% 6%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 72% 55%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 220 16% 18%;
-    --input: 220 16% 18%;
-    --ring: 185 72% 52%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
     --sidebar-background: 220 18% 8%;
     --sidebar-foreground: 210 20% 92%;
@@ -46,14 +46,18 @@
     --sidebar-ring: 185 72% 52%;
 
     /* Custom tokens */
-    --glass-bg: 220 18% 12% / 0.6;
-    --glass-border: 220 16% 24% / 0.5;
-    --glow-primary: 185 72% 52%;
-    --gradient-primary: linear-gradient(135deg, hsl(185 72% 52%), hsl(200 80% 60%));
-    --gradient-hero: linear-gradient(180deg, hsl(220 20% 6%) 0%, hsl(220 24% 8%) 100%);
-    --shadow-glow: 0 0 40px -10px hsl(185 72% 52% / 0.3);
+    --glass-bg: 270 20% 10% / 0.4;
+    --glass-border: 270 30% 50% / 0.2;
+    --glow-primary: var(--scene-accent);
+    --gradient-primary: linear-gradient(135deg, hsl(270 60% 55%), hsl(210 80% 60%), hsl(160 70% 45%));
+    --gradient-hero: radial-gradient(circle at center, hsla(var(--scene-accent), 0.15), transparent 70%);
+    --shadow-glow: 0 0 50px -10px hsla(var(--scene-accent), 0.4);
+
+    /* Dynamic scene accent — updated by ScrollSequence.tsx */
+    --scene-accent: 185, 72%, 52%;
   }
 }
+
 
 @layer base {
   * {
@@ -61,39 +65,129 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    min-height: 100dvh;
+    margin: 0;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', sans-serif;
   }
+
+  #logo, .spline-watermark, a[href*="spline.design"] {
+    display: none !important;
+  }
 }
 
 @layer components {
   .glass {
-    background: hsl(var(--glass-bg));
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid hsl(var(--glass-border));
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    isolation: isolate;
+  }
+
+  /* Mobile-specific optimizations */
+  @media (max-width: 640px) {
+    .glass {
+      backdrop-filter: blur(8px) saturate(140%);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
+    }
   }
 
   .glass-strong {
-    background: hsl(220 18% 12% / 0.8);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    border: 1px solid hsl(220 16% 24% / 0.6);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(50px) saturate(220%) brightness(0.9);
+    -webkit-backdrop-filter: blur(50px) saturate(220%) brightness(0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+      0 12px 40px 0 rgba(0, 0, 0, 0.5),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
   }
+
 
   .glow-text {
     color: hsl(var(--primary));
-    text-shadow: 0 0 20px hsl(185 72% 52% / 0.4);
+    text-shadow: 0 0 20px hsla(var(--scene-accent), 0.5);
+    transition: text-shadow 1.5s ease;
   }
 
   .glow-border {
-    box-shadow: 0 0 20px -5px hsl(185 72% 52% / 0.2),
-                inset 0 0 20px -5px hsl(185 72% 52% / 0.05);
+    box-shadow: 0 0 30px -5px hsla(var(--scene-accent), 0.3),
+                inset 0 0 20px -5px hsla(var(--scene-accent), 0.1);
+    transition: box-shadow 1.5s ease;
   }
+
+  .space-heading {
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 20px hsla(var(--scene-accent), 0.6);
+    transition: text-shadow 1.5s ease;
+  }
+
+  .gold-glow {
+    color: #FFD700;
+    transition: all 0.5s ease;
+    background: linear-gradient(135deg, #FFF5E1 0%, #FFD700 50%, #B8860B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gold-glow:hover {
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9));
+    text-shadow: 0 0 25px rgba(255, 165, 0, 0.7), 0 0 45px rgba(255, 215, 0, 0.5);
+    transform: scale(1.02);
+  }
+
+  /* Removed redundant glass block to avoid conflicts */
+
+  .glow-border {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.5s ease;
+  }
+
+  .glow-border:hover {
+    border-color: rgba(var(--scene-accent), 0.5);
+    box-shadow: 0 0 30px rgba(var(--scene-accent), 0.3);
+  }
+
+  .space-heading {
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+
+  .font-display {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .font-space {
+    font-family: 'Syne', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+  }
+
+  .font-cloud {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+
+  /* Targeted fluid display for Hero and section headers */
+  .display-fluid {
+    @apply font-display font-bold leading-tight;
+    font-size: clamp(2rem, 8vw, 7.5rem);
+  }
+
+  .contrast-text {
+    color: white !important;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.5) !important;
+  }
+
 
   .gradient-text {
     background: linear-gradient(135deg, hsl(185 72% 52%), hsl(200 80% 65%));
@@ -120,4 +214,13 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+
+  /* Force Spline canvas to be transparent */
+  spline-viewer,
+  spline-viewer canvas,
+  canvas[data-engine] {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
 }

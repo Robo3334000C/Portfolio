@@ -1,6 +1,6 @@
 import { useRef, useMemo, Suspense, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Text, Float } from "@react-three/drei";
+import { Text, Float, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
 
 const skillWords = [
@@ -67,6 +67,7 @@ function CloudContent() {
 
 export default function SkillCloud() {
   const [canRender, setCanRender] = useState(true);
+  const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, 2));
 
   useEffect(() => {
     try {
@@ -86,7 +87,14 @@ export default function SkillCloud() {
   }
 
   return (
-    <Canvas camera={{ position: [0, 0, 3], fov: 50 }} dpr={[1, 1.5]}>
+    <Canvas
+      camera={{ position: [0, 0, 3], fov: 50 }}
+      dpr={dpr}
+      gl={{ antialias: false, powerPreference: "high-performance" }}
+      shadows={false}
+      performance={{ min: 0.5 }}
+    >
+      <PerformanceMonitor onIncline={() => setDpr(Math.min(window.devicePixelRatio, 2))} onDecline={() => setDpr(1)} />
       <Suspense fallback={null}>
         <ambientLight intensity={0.5} />
         <CloudContent />

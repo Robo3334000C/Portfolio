@@ -13,7 +13,7 @@ export default function AvatarSection() {
                     >
                         {/* User's 3D Avatar Video with Background Blending */}
                         <video
-                            src="/sundar_welcome.mp4"
+                            src="/rotation.mp4"
                             autoPlay
                             loop
                             muted

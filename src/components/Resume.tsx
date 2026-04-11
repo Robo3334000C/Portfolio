@@ -1,9 +1,8 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Download, Calendar, MapPin } from "lucide-react";
+import { motion, useScroll } from "framer-motion";
+
+import { Download, Calendar, MapPin, Briefcase } from "lucide-react";
 import { useRef } from "react";
 import SkillCloud from "./SkillCloud";
-import SkillsCarousel from "./SkillsCarousel";
-
 const technicalSkills = [
   { name: "Java", level: 90 },
   { name: "Python", level: 85 },
@@ -21,8 +20,8 @@ const experience = [
   {
     role: "Business Development Intern",
     company: "Mamo Technolabs LLP",
-    period: "2023",
-    location: "Remote / Hybrid",
+    period: "2026 — Present",
+    location: "Vadodara, Gujarat",
   },
   {
     role: "CSE Student",
@@ -60,27 +59,11 @@ export default function Resume() {
     offset: ["start end", "end start"]
   });
 
-  const spaceshipX = useTransform(scrollYProgress, [0, 1], ["-150%", "200%"]);
-  const spaceshipY = useTransform(scrollYProgress, [0, 1], ["50%", "80%"]);
-  const spaceshipRotate = useTransform(scrollYProgress, [0, 1], [0, 10]);
+
+
 
   return (
     <section id="resume" ref={containerRef} className="section-padding max-w-7xl mx-auto relative overflow-hidden">
-      {/* Spaceship Background Animation */}
-      <motion.div
-        style={{
-          x: spaceshipX,
-          y: spaceshipY,
-          rotate: spaceshipRotate,
-        }}
-        className="absolute left-0 top-0 z-0 pointer-events-none w-[800px] md:w-[1500px] opacity-20 md:opacity-30"
-      >
-        <img
-          src="/Shpaceship.png"
-          alt="Spaceship"
-          className="w-full h-auto drop-shadow-[0_0_30px_rgba(56,189,248,0.3)]"
-        />
-      </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -91,7 +74,7 @@ export default function Resume() {
       >
         <div>
           <p className="text-sm tracking-[0.3em] uppercase text-primary mb-2">Background</p>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground">
+          <h2 className="display-fluid">
             Resume
           </h2>
         </div>
@@ -105,126 +88,138 @@ export default function Resume() {
         </a>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 relative z-10">
-        {/* Experience & Education */}
-        <div>
-          {/* Education */}
-          <h3 className="text-lg font-display font-semibold text-foreground mb-6">Education</h3>
-          <div className="space-y-6 mb-12">
-            {education.map((edu, i) => (
-              <motion.div
-                key={edu.degree}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="glass rounded-xl p-5 glow-border"
-              >
-                <h4 className="font-display font-semibold text-foreground">{edu.degree}</h4>
-                <p className="text-primary text-sm font-medium mt-1">{edu.institution}</p>
-                <div className="flex items-center gap-4 mt-3 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3" /> {edu.period}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    {edu.status}
-                  </span>
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-fr relative z-10">
+        {/* Experience - Large Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="md:col-span-8 glass rounded-3xl p-8 glow-border flex flex-col justify-between"
+        >
+          <div>
+            <h3 className="text-xl font-display font-bold text-foreground mb-8 flex items-center gap-3">
+              <Briefcase className="w-6 h-6 text-primary" /> Experience
+            </h3>
+            <div className="space-y-8">
+              {experience.map((exp, i) => (
+                <div key={exp.role} className="relative pl-6 border-l border-primary/20">
+                  <div className="absolute left-[-5px] top-2 w-[9px] h-[9px] rounded-full bg-primary transition-colors duration-1000" style={{ backgroundColor: 'hsl(var(--scene-accent))' }} />
+                  <h3 className="text-xl font-bold mb-1 text-white contrast-text">{exp.role}</h3>
+                  <p className="text-primary font-bold mb-3 transition-colors duration-1000" style={{ color: 'hsl(var(--scene-accent))' }}>{exp.company}</p>
+                  <div className="flex items-center gap-4 mt-2 text-sm text-white/70 contrast-text">
+                    <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {exp.period}</span>
+                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> {exp.location}</span>
+                  </div>
                 </div>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
+        </motion.div>
 
-          <h3 className="text-lg font-display font-semibold text-foreground mb-6">Experience</h3>
+        {/* Professional Skills - Smaller Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="md:col-span-4 glass rounded-3xl p-8 glow-border"
+        >
+          <h3 className="text-xl font-display font-bold text-foreground mb-8">Professional</h3>
           <div className="space-y-6">
-            {experience.map((exp, i) => (
-              <motion.div
-                key={exp.role}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="glass rounded-xl p-5 glow-border"
-              >
-                <h4 className="font-display font-semibold text-foreground">{exp.role}</h4>
-                <p className="text-primary text-sm font-medium mt-1">{exp.company}</p>
-                <div className="flex items-center gap-4 mt-3 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3" /> {exp.period}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3" /> {exp.location}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Skills */}
-        <div>
-          <h3 className="text-lg font-display font-semibold text-foreground mb-6">Technical Skills</h3>
-          <div className="space-y-5 mb-10">
-            {technicalSkills.map((skill, i) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-              >
+            {softSkills.map((skill) => (
+              <div key={skill.name}>
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-foreground font-medium">{skill.name}</span>
-                  <span className="text-muted-foreground">{skill.level}%</span>
+                  <span className="text-white font-bold contrast-text">{skill.name}</span>
+                  <span className="text-white/80 font-bold">{skill.level}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-secondary overflow-hidden">
+                <div className="h-1.5 rounded-full bg-secondary/30 overflow-hidden backdrop-blur-md">
                   <motion.div
-                    className="h-full rounded-full skill-bar"
+                    className="h-full rounded-full transition-all duration-1000 shadow-[0_0_15px_rgba(var(--scene-accent),0.4)]"
+                    style={{ backgroundColor: 'hsl(var(--scene-accent))' }}
                     initial={{ width: 0 }}
                     whileInView={{ width: `${skill.level}%` }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.08, duration: 0.8, ease: "easeOut" }}
+                    transition={{ duration: 1, ease: "easeOut" }}
                   />
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
+        </motion.div>
 
-          <h3 className="text-lg font-display font-semibold text-foreground mb-6">Professional Skills</h3>
-          <div className="space-y-5 mb-10">
-            {softSkills.map((skill, i) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-              >
+        {/* Technical Skills - Medium Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="md:col-span-5 glass rounded-3xl p-8 glow-border"
+        >
+          <h3 className="text-xl font-display font-bold text-foreground mb-8">Technical Stack</h3>
+          <div className="space-y-6">
+            {technicalSkills.map((skill) => (
+              <div key={skill.name}>
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-foreground font-medium">{skill.name}</span>
-                  <span className="text-muted-foreground">{skill.level}%</span>
+                  <span className="text-white font-bold contrast-text">{skill.name}</span>
+                  <span className="text-white/80 font-bold">{skill.level}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-secondary overflow-hidden">
                   <motion.div
-                    className="h-full rounded-full bg-indigo-500"
+                    className="h-full rounded-full bg-primary/60"
                     initial={{ width: 0 }}
                     whileInView={{ width: `${skill.level}%` }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.08, duration: 0.8, ease: "easeOut" }}
+                    transition={{ duration: 1, ease: "easeOut" }}
                   />
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
+        </motion.div>
 
-          {/* 3D Skill Cloud */}
-          <div className="glass rounded-2xl p-4 h-64 glow-border">
-            <SkillCloud />
+        {/* Education - Medium Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+          className="md:col-span-7 glass rounded-3xl p-8 glow-border"
+        >
+          <h3 className="text-xl font-display font-bold text-foreground mb-8 flex items-center gap-3">
+            <Calendar className="w-6 h-6 text-primary" /> Education
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {education.map((edu) => (
+              <div key={edu.degree} className="space-y-1">
+                <h4 className="font-display font-bold text-white leading-tight contrast-text">{edu.degree}</h4>
+                <p className="text-primary text-sm">{edu.institution}</p>
+                <p className="text-xs text-white/60 contrast-text">{edu.period}</p>
+              </div>
+            ))}
           </div>
-        </div>
+        </motion.div>
+
+        {/* Skill Cloud - Decorative Bottom Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+          className="md:col-span-12 glass rounded-[2.5rem] p-8 h-80 glow-border overflow-hidden"
+        >
+          <div className="flex flex-col md:flex-row h-full items-center gap-8">
+            <div className="md:w-1/3">
+              <h3 className="text-2xl font-display font-bold text-foreground mb-2 text-center md:text-left">Tech Universe</h3>
+              <p className="text-muted-foreground text-sm text-center md:text-left">A 3D visualization of the core languages and frameworks in my current rotation.</p>
+            </div>
+            <div className="md:w-2/3 h-full w-full">
+              <SkillCloud />
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* 3D Rotating Skills Carousel */}
-      <SkillsCarousel />
+
     </section>
   );
 }
